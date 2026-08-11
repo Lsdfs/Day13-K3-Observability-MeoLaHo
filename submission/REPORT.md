@@ -4,7 +4,7 @@
 
 - Tên nhóm: 2004
 - Repository URL: `https://github.com/Lsdfs/K3-DAY13-2A202601739.git`
-- Commit SHA cuối: `d439ef8` (baseline before final roster update)
+- Commit SHA cuối: `280e622`.
 - Thành viên và vai trò:
   - Chu Thị Yến Khanh (2A202601739) — Trưởng nhóm; Dashboard, SLO và alerts.
   - Nguyễn Trọng Dũng (2A202601965) — Challenge investigation, evidence và report.
