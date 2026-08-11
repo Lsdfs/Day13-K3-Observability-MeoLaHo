@@ -1,45 +1,45 @@
-# Template Alert và Runbook
+# Alert and Runbook
 
-Mỗi alert phải dựa trên triệu chứng người dùng hoặc SLO, không dựa trực tiếp vào tên implementation nội bộ.
+Each alert is based on a user-facing symptom or an SLO, not an internal implementation name.
 
-## Alert 1
+## Alert 1: High Latency P95
 
-- Tên: High API latency P95
-- Severity: warning
-- SLI/SLO liên quan: `latency_p95_ms <= 3000 ms` (target 99.5%).
-- Điều kiện và thời gian duy trì: P95 latency lớn hơn 3000 ms trong 5 phút liên tục.
-- Ảnh hưởng tới người dùng: phản hồi chat chậm, nguy cơ timeout.
-- Ba bước kiểm tra đầu tiên:
-  1. Xem panel **Latency percentiles** trong 60 phút và xác nhận P95/P99 cùng tăng.
-  2. Lọc các `response_sent` chậm trong `data/logs.jsonl`, lấy `correlation_id`.
-  3. Mở trace cùng correlation ID để xác định span API, retrieval hay LLM chậm.
-- Mitigation tạm thời: giảm concurrency, tắt incident đang bật; nếu retrieval chậm thì dùng fallback/giảm phạm vi truy xuất.
-- Owner: dashboard-slo.
+- Name: `high-api-latency-p95`
+- Severity: `warning`
+- Related SLI/SLO: `latency_p95_ms <= 3000 ms` (target 99.5%).
+- Trigger: P95 latency is greater than 3000 ms for 5 consecutive minutes.
+- User impact: chat responses are slow and can time out.
+- First checks:
+  1. Confirm the rise in **Latency percentiles** (P95 and P99) over the 60-minute dashboard window.
+  2. Filter slow `response_sent` events in `data/logs.jsonl` and record the `correlation_id`.
+  3. Open the trace for that correlation ID to determine whether retrieval, prompt fetch, or generation is slow.
+- Temporary mitigation: reduce concurrency; disable a practice incident; use the retrieval fallback if the retrieval span is the bottleneck.
+- Owner: `dashboard-slo`.
 
-## Alert 2
+## Alert 2: Elevated Error Rate
 
-- Tên: Elevated API error rate
-- Severity: critical
-- SLI/SLO liên quan: `error_rate_pct <= 2%` (target 99.0%).
-- Điều kiện và thời gian duy trì: error rate lớn hơn 2% trong 5 phút liên tục.
-- Ảnh hưởng tới người dùng: một phần request chat thất bại thay vì nhận câu trả lời.
-- Ba bước kiểm tra đầu tiên:
-  1. So sánh số `request_failed` với `request_received` trên panel **Error rate and breakdown**.
-  2. Nhóm theo `error_type` để nhận biết lỗi chiếm ưu thế.
-  3. Tra log theo correlation ID bị lỗi, rồi mở trace tương ứng nếu tracing đang bật.
-- Mitigation tạm thời: tắt incident gây lỗi, retry các request an toàn và chuyển sang fallback nếu dependency lỗi.
-- Owner: dashboard-slo.
+- Name: `elevated-api-error-rate`
+- Severity: `critical`
+- Related SLI/SLO: `error_rate_pct <= 2%` (target 99.0%).
+- Trigger: error rate is greater than 2% for 5 consecutive minutes.
+- User impact: some chat requests fail instead of returning an answer.
+- First checks:
+  1. Compare `request_failed` to `request_received` on **Error rate and breakdown**.
+  2. Group failures by `error_type` to identify the dominant error.
+  3. Inspect logs and the corresponding trace by correlation ID.
+- Temporary mitigation: disable the failing practice incident, retry safe requests, and use a fallback if a dependency is failing.
+- Owner: `dashboard-slo`.
 
-## Alert 3
+## Alert 3: Cost Budget Exceeded
 
-- Tên: Low response quality
-- Severity: warning
-- SLI/SLO liên quan: `quality_score_avg >= 0.75` (target 95.0%).
-- Điều kiện và thời gian duy trì: quality proxy trung bình nhỏ hơn 0.75 trong 15 phút liên tục.
-- Ảnh hưởng tới người dùng: câu trả lời có thể kém hữu ích dù request vẫn thành công.
-- Ba bước kiểm tra đầu tiên:
-  1. Xem panel **Quality proxy** cùng panel latency/error để phân biệt giảm chất lượng với lỗi hạ tầng.
-  2. Lấy vài correlation ID có quality thấp từ `response_sent`.
-  3. So sánh trace prompt/version và retrieval span của các request này với baseline.
-- Mitigation tạm thời: rollback prompt label về phiên bản đã xác nhận, hoặc tạm dùng local fallback theo hướng dẫn tracing.
-- Owner: dashboard-slo.
+- Name: `cost-budget-exceeded`
+- Severity: `warning`
+- Related SLI/SLO: `daily_cost_usd <= 2.5 USD` (target 100.0%).
+- Trigger: total cost is greater than 2.5 USD in the dashboard day/window.
+- User impact: the app may remain available, but unexpected cost reduces the capacity to run and scale the service.
+- First checks:
+  1. Inspect **Cost over time** and **Input and output tokens** to distinguish increased traffic from expensive requests.
+  2. Compare traces for requests with high token usage and check prompt version metadata.
+  3. Use log `feature` and `session_id` fields to identify the requests contributing the most `cost_usd`.
+- Temporary mitigation: reduce concurrency, stop unneeded practice incidents, and roll back a prompt version that expands token usage.
+- Owner: `dashboard-slo`.

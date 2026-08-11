@@ -4,16 +4,16 @@ alerts:
     condition: latency_p95_ms > 3000 for 5m
     type: symptom-based
     owner: dashboard-slo
-    runbook: docs/alerts.md#alert-1
+    runbook: docs/alerts.md#alert-1-high-latency-p95
   - name: elevated-api-error-rate
     severity: critical
     condition: error_rate_pct > 2 for 5m
     type: symptom-based
     owner: dashboard-slo
-    runbook: docs/alerts.md#alert-2
-  - name: low-response-quality
+    runbook: docs/alerts.md#alert-2-elevated-error-rate
+  - name: cost-budget-exceeded
     severity: warning
-    condition: quality_score_avg < 0.75 for 15m
+    condition: daily_cost_usd > 2.5
     type: symptom-based
     owner: dashboard-slo
-    runbook: docs/alerts.md#alert-3
+    runbook: docs/alerts.md#alert-3-cost-budget-exceeded
