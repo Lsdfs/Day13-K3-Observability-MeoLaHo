@@ -21,6 +21,20 @@
 - Evidence trace waterfall:
 - Giải thích một span đáng chú ý:
 
+### Phần A - Traces trên Langfuse
+
+- Trạng thái kiểm tra local:
+  - `GET /health` trả `tracing_enabled: true`
+  - `python scripts/load_test.py` đã gửi 10 request thành công
+  - `@observe` đã được gắn cho `run`, `retrieve`, `generate`
+- Số traces cần chụp trên dashboard: tối thiểu 10
+- Evidence cần đính kèm:
+  - [Danh sách traces](submission/evidence/CP2_TRACES_LIST.png)
+  - [Waterfall trace](submission/evidence/CP2_TRACES_WATERFALL.png)
+- Đường dẫn evidence:
+  - `submission/evidence/`
+
+
 ## 4. Prompt versioning
 
 - Prompt name:
