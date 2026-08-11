@@ -12,7 +12,7 @@ Lệnh: `curl http://localhost:8000/metrics | python -m json.tool`
 
 | Chỉ số | Baseline (incident OFF) | Sau challenge (incident ON) | Nhận xét |
 |---|---|---|---|
-| `latency_p95` | 893 ms | **2663 ms** | Tăng ~3x — vượt `latency_threshold_ms=2000` của challenge |
+| `latency_p95` | 893 ms | **3398 ms** | Tăng ~4x — vượt `latency_threshold_ms=2000` của challenge |
 | `latency_p50` | 156 ms | 156 ms | Không đổi — chỉ tail latency bị ảnh hưởng |
 | `error_rate_pct` | 0.0 | 0.0 | Bình thường |
 | `avg_cost_usd` | 0.0021 | 0.0021 | Bình thường |
@@ -53,7 +53,7 @@ Waterfall (span con lồng dưới `run`):
 | **`retrieve`** | span | **2.503 s** ← thủ phạm |
 | `generate` | span | 0.155 s (bình thường) |
 
-**Ảnh chụp:** `CP3_TRACE_WATERFALL.png` — waterfall trên Langfuse của trace `a99ae91f70b13ce3b7032010a3eccdf0`, thấy rõ span `retrieve` chiếm gần trọn thời gian.
+**Ảnh chụp:** `CP3_TRACE_WATERFALL.jpg` — waterfall trên Langfuse của trace `a99ae91f70b13ce3b7032010a3eccdf0`, thấy rõ span `retrieve` chiếm gần trọn thời gian.
 
 **Kết luận vị trí:** ~2.5 s của toàn bộ request nằm ở span `retrieve` (RAG retrieval), không phải LLM `generate`.
 
@@ -98,7 +98,7 @@ POST /chat feature=refund -> latency_ms: 155 | cid: req-3377e2c5
 
 ## Tổng hợp 3 lớp
 
-- **Triệu chứng:** `latency_p95` 893 ms → 2663 ms (chỉ latency; error/cost/quality bình thường).
+- **Triệu chứng:** `latency_p95` 893 ms → 3398 ms (chỉ latency; error/cost/quality bình thường).
 - **Vị trí:** span `retrieve` = 2.503 s trong trace `a99ae91f70b13ce3b7032010a3eccdf0`.
 - **Nguyên nhân gốc:** RAG retrieval chậm — `retrieve()` thêm 2.5 s delay (incident `rag_slow`).
 - **Fix action (nếu production):** rollback/khôi phục vector store về trạng thái khỏe mạnh; thêm
