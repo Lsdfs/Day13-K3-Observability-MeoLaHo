@@ -38,13 +38,15 @@
 
 ## 6. Điều tra challenge
 
-- Challenge ID:
-- Triệu chứng từ metrics:
-- Trace ID liên quan:
-- Log line/correlation ID liên quan:
-- Root cause:
-- Fix action:
-- Preventive measure:
+- Challenge ID: `day13-k3-observability-v1` (Cohort K3, seed 1303) — từ `config/challenge.json` do Lab Coach release.
+- Triệu chứng từ metrics: `latency_p95` tăng 893 ms → 2663 ms (vượt `latency_threshold_ms=2000`); `error_rate_pct`, `avg_cost_usd`, `quality_avg` đều bình thường → triệu chứng chỉ là latency.
+- Trace ID liên quan: `a99ae91f70b13ce3b7032010a3eccdf0` (session `k3-challenge-s02`); waterfall: span `retrieve` = 2.503 s vs `generate` = 0.155 s.
+- Log line/correlation ID liên quan: `req-96accb5a` — log `response_sent` ghi `latency_ms: 2659`, `feature: refund` (đối chứng cùng feature khi incident OFF chỉ 155 ms).
+- Root cause: incident `rag_slow` — `app/mock_rag.py::retrieve()` thêm `time.sleep(2.5)` khi `STATE["rag_slow"]` bật (mô phỏng RAG/vector store chậm).
+- Fix action: khôi phục vector store về trạng thái khỏe mạnh; thêm timeout + fallback cho `retrieve()`; kiểm tra độ trễ/tài nguyên vector DB.
+- Preventive measure: đặt SLO latency riêng cho span `retrieve` và alert khi p95 vượt ngưỡng; thêm circuit breaker + cache cho RAG để giảm blast radius.
+
+Chi tiết đầy đủ 3 lớp Metrics → Traces → Logs: `submission/evidence/CP3_CHALLENGE_INVESTIGATION.md`.
 
 ## 7. Đóng góp cá nhân
 
