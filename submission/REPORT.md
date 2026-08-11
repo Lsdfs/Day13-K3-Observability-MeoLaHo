@@ -2,10 +2,14 @@
 
 ## 1. Thông tin nhóm
 
-- Tên nhóm:
-- Repository URL:
-- Commit SHA cuối:
+- Tên nhóm: 2004
+- Repository URL: `https://github.com/Lsdfs/K3-DAY13-2A202601739.git`
+- Commit SHA cuối: `d439ef8` (baseline before final roster update)
 - Thành viên và vai trò:
+  - Chu Thị Yến Khanh (2A202601739) — Trưởng nhóm; Dashboard, SLO và alerts.
+  - Nguyễn Trọng Dũng (2A202601965) — Challenge investigation, evidence và report.
+  - Vũ Quang Tùng (2A202601545) — Langfuse tracing và prompt versioning.
+  - Trần Tuấn Trung (2A202601769) — JSON logging, correlation ID và PII redaction.
 
 ## 2. Kết quả kỹ thuật
 
@@ -52,4 +56,7 @@ Chi tiết đầy đủ 3 lớp Metrics → Traces → Logs: `submission/evidenc
 
 | Thành viên | Phần việc | Commit/PR | Điều đã học |
 |---|---|---|---|
-| | | | |
+| Chu Thị Yến Khanh (2A202601739) | Trưởng nhóm; dashboard 6 panel, SLO, alert và runbook | `3931775`, `7b8c5aa`, `084d42d` | Dùng log làm nguồn chuẩn cho dashboard; đặt threshold/SLO có thể điều tra được. |
+| Nguyễn Trọng Dũng (2A202601965) | Challenge `rag_slow`, evidence Metrics → Traces → Logs, report | PR #3 / `b6bfd00` | Khoanh vùng bottleneck bằng waterfall và correlation ID. |
+| Vũ Quang Tùng (2A202601545) | Langfuse traces, prompt V1/V2, Streamlit dashboard foundation | PR #2 / `6cce04e` | Prompt labels và version metadata giúp rollout/rollback an toàn. |
+| Trần Tuấn Trung (2A202601769) | Correlation ID, log enrichment, PII redaction | PR #1 / `9713afa` | Context logging và redaction phải thực hiện trước khi log được lưu. |
