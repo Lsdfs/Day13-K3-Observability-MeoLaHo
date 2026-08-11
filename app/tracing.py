@@ -3,6 +3,13 @@ from __future__ import annotations
 import os
 from typing import Any
 
+from dotenv import load_dotenv
+
+
+# Load local configuration once so both the API server and standalone scripts
+# use the same Langfuse credentials. Existing environment variables still win.
+load_dotenv()
+
 try:
     from langfuse import get_client, observe
 
