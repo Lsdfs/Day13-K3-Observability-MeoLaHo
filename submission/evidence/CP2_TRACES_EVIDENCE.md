@@ -33,7 +33,7 @@ Final state: `production` points to V1; `candidate` points to V2.
 
 Take authentic screenshots in Langfuse and save them in this directory:
 
-- `CP2_PROMPT_VERSIONS.png`: V1/V2 and labels visible.
-- `CP2_ROLLBACK.png`: `production` label pointing back to V1.
+- `CP2_PROMPT_VERSIONS.jpg`: V1/V2 and labels visible.
+- `CP2_ROLLBACK.jpg`: `production` label pointing back to V1.
 - `CP2_TRACES_LIST.png`: trace list containing the IDs above.
 - `CP2_TRACES_WATERFALL.png`: waterfall for one representative trace.
