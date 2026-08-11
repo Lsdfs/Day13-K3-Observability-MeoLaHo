@@ -4,7 +4,7 @@ slis:
   latency_p95_ms:
     objective: 3000
     target: 99.5
-    note: Replace with your group's target
+    note: P95 API response latency must stay at or below 3000 ms in each 60-minute dashboard window.
   error_rate_pct:
     objective: 2
     target: 99.0
